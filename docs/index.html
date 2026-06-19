@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - FunStuff</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .endpoint-method {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .method-get { background: #61affe; color: white; }
+        .method-post { background: #49cc90; color: white; }
+        .method-put { background: #fca130; color: white; }
+        .method-delete { background: #f93e3e; color: white; }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .endpoint-description {
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .parameters, .response {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .parameters h4, .response h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .param-item {
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .param-name {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .param-type {
+            color: #667eea;
+            margin-left: 10px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .base-url {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .base-url strong {
+            color: #333;
+        }
+
+        .base-url code {
+            background: white;
+            padding: 3px 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 API Documentation</h1>
+            <p>FunStuff API - Your Gateway to Awesome Features</p>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <h2>Getting Started</h2>
+                <p>Welcome to the FunStuff API documentation. This guide will help you understand how to use our API endpoints.</p>
+                
+                <div class="base-url">
+                    <strong>Base URL:</strong><br>
+                    <code>https://api.funstuff.com/v1</code>
+                </div>
+
+                <p><strong>Authentication:</strong> Include your API key in the request header:</p>
+                <div class="example">Authorization: Bearer YOUR_API_KEY</div>
+            </div>
+
+            <div class="section">
+                <h2>Endpoints</h2>
+
+                <div class="endpoint">
+                    <div>
+                        <span class="endpoint-method method-get">GET</span>
+                        <span class="endpoint-path">/users</span>
+                    </div>
+                    <p class="endpoint-description">Retrieve a list of all users</p>
+                    <div class="parameters">
+                        <h4>Query Parameters:</h4>
+                        <div class="param-item">
+                            <span class="param-name">page</span>
+                            <span class="param-type">integer</span> - Page number (default: 1)
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">limit</span>
+                            <span class="param-type">integer</span> - Items per page (default: 20)
+                        </div>
+                    </div>
+                    <div class="response">
+                        <h4>Response:</h4>
+                        <div class="example">{
+  "data": [
+    { "id": 1, "name": "John Doe", "email": "john@example.com" }
+  ],
+  "total": 100,
+  "page": 1
+}</div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div>
+                        <span class="endpoint-method method-get">GET</span>
+                        <span class="endpoint-path">/users/{id}</span>
+                    </div>
+                    <p class="endpoint-description">Retrieve a specific user by ID</p>
+                    <div class="parameters">
+                        <h4>Path Parameters:</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="param-type">integer</span> - User ID (required)
+                        </div>
+                    </div>
+                    <div class="response">
+                        <h4>Response:</h4>
+                        <div class="example">{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john@example.com",
+  "created_at": "2026-01-01T12:00:00Z"
+}</div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div>
+                        <span class="endpoint-method method-post">POST</span>
+                        <span class="endpoint-path">/users</span>
+                    </div>
+                    <p class="endpoint-description">Create a new user</p>
+                    <div class="parameters">
+                        <h4>Request Body:</h4>
+                        <div class="param-item">
+                            <span class="param-name">name</span>
+                            <span class="param-type">string</span> - User's name (required)
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">email</span>
+                            <span class="param-type">string</span> - User's email (required)
+                        </div>
+                    </div>
+                    <div class="response">
+                        <h4>Response:</h4>
+                        <div class="example">{
+  "id": 101,
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "created_at": "2026-06-19T12:00:00Z"
+}</div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div>
+                        <span class="endpoint-method method-put">PUT</span>
+                        <span class="endpoint-path">/users/{id}</span>
+                    </div>
+                    <p class="endpoint-description">Update an existing user</p>
+                    <div class="parameters">
+                        <h4>Path Parameters:</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="param-type">integer</span> - User ID (required)
+                        </div>
+                        <h4 style="margin-top: 15px;">Request Body:</h4>
+                        <div class="param-item">
+                            <span class="param-name">name</span>
+                            <span class="param-type">string</span> - User's name (optional)
+                        </div>
+                        <div class="param-item">
+                            <span class="param-name">email</span>
+                            <span class="param-type">string</span> - User's email (optional)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div>
+                        <span class="endpoint-method method-delete">DELETE</span>
+                        <span class="endpoint-path">/users/{id}</span>
+                    </div>
+                    <p class="endpoint-description">Delete a user</p>
+                    <div class="parameters">
+                        <h4>Path Parameters:</h4>
+                        <div class="param-item">
+                            <span class="param-name">id</span>
+                            <span class="param-type">integer</span> - User ID (required)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Error Handling</h2>
+                <p>The API uses standard HTTP status codes to indicate success or failure:</p>
+                <div class="endpoint">
+                    <div class="param-item"><strong>200</strong> - OK: Request succeeded</div>
+                    <div class="param-item"><strong>201</strong> - Created: Resource created successfully</div>
+                    <div class="param-item"><strong>400</strong> - Bad Request: Invalid input</div>
+                    <div class="param-item"><strong>401</strong> - Unauthorized: Authentication required</div>
+                    <div class="param-item"><strong>404</strong> - Not Found: Resource not found</div>
+                    <div class="param-item"><strong>500</strong> - Internal Server Error: Server error</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Rate Limiting</h2>
+                <p>API requests are rate limited to <strong>1000 requests per hour</strong> per API key. Rate limit information is included in response headers:</p>
+                <div class="example">X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 999
+X-RateLimit-Reset: 1624110000</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 FunStuff API. All rights reserved.</p>
+            <p><a href="https://github.com/jasongoulderie/funstuff" style="color: #667eea; text-decoration: none;">View on GitHub</a></p>
+        </footer>
+    </div>
+</body>
+</html>
